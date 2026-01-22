@@ -143,7 +143,7 @@ class ExtendedAccessPolicy : AccessPolicy {
 
 fun main() {
 
-    println("=== Creating People (Person subclasses) ===")
+    println("------- Creating People (Person subclasses) ------")
     val student = Student(1, "Dias", "Computer Science")
     val lecturer = Lecturer(2, "Dr. Dana", "Engineering")
     val staff = Staff(3, "Aigerim", "Department member")
@@ -154,7 +154,7 @@ fun main() {
     println(staff.getRoleDescription())
     println(visitor.getRoleDescription())
 
-    println("\n=== Creating Facilities ===")
+    println("\n------ Creating Facilities ------")
     val mainBuilding = Building(101, "Main Building")
     val room101 = Room(201, "Room 101", 30)
     val room102 = Room(202, "Room 102", 25)
@@ -162,48 +162,48 @@ fun main() {
     val bathroom = Bathroom(401, "Bathroom A", GenderType.FEMALE)
     val specialRoom = SpecialRooms(501, "Server Room", "IT Equipment")
 
-    println("\n=== Adding Rooms to Building (Composition) ===")
+    println("\n------- Adding Rooms to Building (Composition) ------")
     mainBuilding.addRoom(room101)
     mainBuilding.addRoom(room102)
     println("Rooms added to ${mainBuilding.name}")
 
-    println("\n=== Initializing Access Manager ===")
+    println("\n------- Initializing Access Manager ------")
     val logger = ConsoleLogger()
     val policy = ExtendedAccessPolicy()
     val accessManager = AccessManager(policy, logger)
 
-    println("\n=== Bathroom Access (Everyone Allowed) ===")
+    println("\n------ Bathroom Access (Everyone Allowed) ------")
     accessManager.checkAccess(student, bathroom)
     accessManager.checkAccess(visitor, bathroom)
     accessManager.checkAccess(lecturer, bathroom)
     accessManager.checkAccess(staff, bathroom)
 
-    println("\n=== Laboratory Access (Students/Staff Need Permission) ===")
+    println("\n------ Laboratory Access (Students/Staff Need Permission) ------")
     accessManager.checkAccess(lecturer, labAI)
     accessManager.checkAccess(student, labAI)
     accessManager.checkAccess(staff, labAI)
     accessManager.checkAccess(visitor, labAI)
 
-    println("\n=== Granting Access to Laboratory ===")
+    println("\n------ Granting Access to Laboratory ------")
     accessManager.grantAccess(student, labAI)
     accessManager.grantAccess(staff, labAI)
 
     accessManager.checkAccess(student, labAI)
     accessManager.checkAccess(staff, labAI)
 
-    println("\n=== Special Room Access (Only Staff & Lecturers) ===")
+    println("\n------ Special Room Access (Only Staff & Lecturers) ------")
     accessManager.checkAccess(student, specialRoom)
     accessManager.checkAccess(lecturer, specialRoom)
     accessManager.checkAccess(staff, specialRoom)
     accessManager.checkAccess(visitor, specialRoom)
 
-    println("\n=== Visitor Access Rules (Only Buildings) ===")
+    println("\n------ Visitor Access Rules (Only Buildings) ------")
     accessManager.checkAccess(visitor, room101)
     accessManager.checkAccess(visitor, mainBuilding)
 
-    println("\n=== Revoking Permission Example ===")
+    println("\n------ Revoking Permission Example ------")
     accessManager.revokeAccess(student, labAI)
     accessManager.checkAccess(student, labAI)
 
-    println("\n=== End of Demonstration ===")
+    println("\n------ End of Demonstration ------")
 }
